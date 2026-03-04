@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chevuru Wycliffe | SOC Analyst & VAPT Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+--bg:#0b1120;
+--card:#1e293b;
+--accent:#2563eb;
+--neon:#00f5ff;
+--text:#e2e8f0;
+--muted:#94a3b8;
+--terminal:#00ff88;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:radial-gradient(circle at 20% 20%,#0f172a,#0b1120 70%);
+color:var(--text);
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+background-size:40px 40px;
+z-index:-1;
+}
+
+header{
+text-align:center;
+padding:80px 20px 60px 20px;
+}
+
+.profile{
+width:170px;
+height:170px;
+border-radius:50%;
+border:4px solid var(--accent);
+box-shadow:0 0 25px rgba(0,245,255,0.6);
+margin-bottom:20px;
+animation:glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse{
+from{box-shadow:0 0 15px var(--neon);}
+to{box-shadow:0 0 35px var(--neon);}
+}
+
+h1{
+font-size:42px;
+font-weight:700;
+text-shadow:0 0 15px var(--neon);
+}
+
+.subtitle{
+color:var(--muted);
+margin-top:10px;
+font-size:18px;
+}
+
+.btn{
+display:inline-block;
+margin:15px 8px;
+padding:10px 22px;
+border-radius:8px;
+background:linear-gradient(90deg,#2563eb,#00f5ff);
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 20px var(--neon);
+}
+
+section{
+padding:70px 10%;
+}
+
+h2{
+font-size:28px;
+margin-bottom:30px;
+color:#00f5ff;
+text-shadow:0 0 10px var(--neon);
+}
+
+.card, .project-card{
+background:rgba(30,41,59,0.85);
+padding:25px;
+border-radius:12px;
+margin-bottom:25px;
+transition:0.3s;
+border:1px solid rgba(0,245,255,0.2);
+}
+
+.card:hover, .project-card:hover{
+transform:translateY(-6px);
+box-shadow:0 0 25px var(--neon);
+border:1px solid var(--neon);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.counter{
+font-size:30px;
+font-weight:700;
+color:var(--neon);
+text-shadow:0 0 10px var(--neon);
+}
+
+.project-content{
+max-height:0;
+overflow:hidden;
+transition:max-height 0.5s ease;
+color:#cbd5e1;
+margin-top:10px;
+}
+
+.contact-container{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+text-align:center;
+}
+
+.contact-item{
+margin:15px;
+}
+
+.contact-item i{
+font-size:32px;
+color:var(--neon);
+margin-bottom:8px;
+transition:0.3s;
+}
+
+.contact-item i:hover{
+transform:scale(1.2);
+text-shadow:0 0 15px var(--neon);
+}
+
+.contact-item a{
+color:#e2e8f0;
+text-decoration:none;
+font-size:14px;
+}
+
+.terminal{
+background:#050c1a;
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+border:1px solid var(--terminal);
+box-shadow:0 0 20px rgba(0,255,136,0.3);
+}
+
+input{
+width:100%;
+padding:10px;
+background:#0f172a;
+border:1px solid var(--terminal);
+color:var(--terminal);
+border-radius:6px;
+margin-top:10px;
+outline:none;
+}
+
+#output{
+color:var(--terminal);
+margin-top:10px;
+font-family:monospace;
+white-space:pre-line;
+}
+
+footer{
+text-align:center;
+padding:40px;
+color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="profile.jpg" class="profile">
+<h1>Chevuru Wycliffe</h1>
+<p class="subtitle">SOC Analyst | Cybersecurity Analyst (VAPT & Threat Detection)</p>
+<a href="resume.pdf" download class="btn">Download Resume</a>
+<a href="#projects" class="btn">View Projects</a>
+</header>
+
+<section>
+<h2>Security Metrics</h2>
+<div class="grid">
+<div class="card">Vulnerabilities Identified<br><span class="counter" data-target="15">0</span></div>
+<div class="card">Security Events Investigated<br><span class="counter" data-target="500">0</span></div>
+<div class="card">Simulated Attacks Detected<br><span class="counter" data-target="5">0</span></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+
+<div class="project-card" onclick="toggleProject(1)">
+<h3>Security Assessment & Risk Evaluation Lab</h3>
+<div class="project-content" id="project1">
+Designed and deployed a cybersecurity lab using Kali Linux and Metasploitable. Conducted Nmap scanning, vulnerability validation, CVSS scoring, and produced structured remediation reports.
+</div>
+</div>
+
+<div class="project-card" onclick="toggleProject(2)">
+<h3>Network Security Monitoring & Incident Response Lab</h3>
+<div class="project-content" id="project2">
+Built a SOC lab integrating Wireshark, ELK Stack, and Snort IDS. Detected SYN flood and brute-force attacks, performed IOC analysis and incident documentation.
+</div>
+</div>
+
+<div class="project-card" onclick="toggleProject(3)">
+<h3>Secure Network Design & Penetra&#116;ion Testing Automation</h3>
+<div class="project-content" id="project3">
+Designed segmented architecture with firewall rules. Conducted controlled exploitation and automated SYN scan detection using Python scripting.
+</div>
+</div>
+</section>
+
+<section id="certifications">
+<h2>Certifications & Professional Credentials</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Certified Threat Intelligence & Governance Analyst (CTIGA)</h3>
+<p>Issued January 2026</p>
+<a href="ctiga-certificate.pdf" target="_blank" class="btn">View Certificate</a>
+</div>
+
+<div class="card">
+<h3>Cyber Security Internship – Digitdefence.com</h3>
+<p>June 2025 – October 2025</p>
+<a href="digitdefence-internship.pdf" target="_blank" class="btn">View Experience Letter</a>
+</div>
+
+<div class="card">
+<h3>IIFIS Certification</h3>
+<p>Valid: 2025 – 2028</p>
+<a href="iifis-certificate.pdf" target="_blank" class="btn">View Certificate</a>
+</div>
+
+<div class="card">
+<h3>NASSCOM Certification</h3>
+<a href="nasscom-certificate.pdf" target="_blank" class="btn">View Certificate</a>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>Contact Information</h2>
+<div class="card contact-container">
+
+<div class="contact-item">
+<a href="mailto:chevuruwycliffe083@gmail.com"><i class="fas fa-envelope"></i></a><br>
+<a href="mailto:chevuruwycliffe083@gmail.com">chevuruwycliffe083@gmail.com</a>
+</div>
+
+<div class="contact-item">
+<a href="https://github.com/Wycliffetej" target="_blank"><i class="fab fa-github"></i></a><br>
+<a href="https://github.com/Wycliffetej" target="_blank">github.com/Wycliffetej</a>
+</div>
+
+<div class="contact-item">
+<a href="tel:+918374723679"><i class="fas fa-phone"></i></a><br>
+<a href="tel:+918374723679">+91 8374723679</a>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>Interactive Security Terminal</h2>
+<div class="terminal">
+Type: whoami | skills | projects | contact | clear
+<input type="text" id="cmd" onkeydown="runCommand(event)">
+<p id="output">Welcome to Wycliffe's Security Terminal...</p>
+</div>
+</section>
+
+<footer>
+© 2026 Chevuru Wycliffe | Cybersecurity Portfolio
+</footer>
+
+<script>
+const counters=document.querySelectorAll('.counter');
+counters.forEach(counter=>{
+const update=()=>{
+const target=+counter.getAttribute('data-target');
+const c=+counter.innerText;
+const inc=target/100;
+if(c<target){
+counter.innerText=Math.ceil(c+inc);
+setTimeout(update,20);
+}else{
+counter.innerText=target;
+}
+};
+update();
+});
+
+function toggleProject(id){
+let content=document.getElementById("project"+id);
+content.style.maxHeight = content.style.maxHeight ? null : content.scrollHeight+"px";
+}
+
+function runCommand(e){
+if(e.key==="Enter"){
+let input=document.getElementById("cmd").value.toLowerCase();
+let output=document.getElementById("output");
+
+if(input==="whoami"){
+output.innerHTML="SOC Analyst focused on Threat Detection, Incident Response, and Vulnerability Assessment.";
+}
+else if(input==="skills"){
+output.innerHTML="SIEM Monitoring\nThreat Hunting\nOWASP Testing\nNmap & Metasploit\nCVSS Risk Analysis\nPython Automation";
+}
+else if(input==="projects"){
+output.innerHTML="1. Security Assessment Lab\n2. SOC Monitoring Lab\n3. Secure Network Architecture & Automation";
+}
+else if(input==="contact"){
+output.innerHTML="Email: chevuruwycliffe083@gmail.com\nGitHub: github.com/Wycliffetej\nPhone: +91 8374723679";
+}
+else if(input==="clear"){
+output.innerHTML="";
+}
+else{
+output.innerHTML="Command not recognized.";
+}
+
+document.getElementById("cmd").value="";
+}
+}
+</script>
+
+</body>
+</html>
